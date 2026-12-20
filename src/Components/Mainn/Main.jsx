@@ -1,6 +1,6 @@
 import CodeAnimation from "../Animation/CodeAnimation";
 
-export default function Courses() {
+export default function Main() {
     return (
         <section
             className="

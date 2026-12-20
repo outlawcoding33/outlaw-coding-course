@@ -6,10 +6,10 @@ export default function HtmlDay4() {
     const navigate = useNavigate();
 
     const topics = [
-        { title: "Թեմա 1 — HTML Աղյուսակներ (Tables)", to: "/html/day4/topic1" },
-        { title: "Թեմա 2 — HTML Ցուցակներ (Lists)", to: "/html/day4/topic2" },
-        { title: "Թեմա 3 — HTML Lists + Tables միասին", to: "/html/day4/topic3" },
-        { title: "Թեմա 4 — Block և Inline տարրեր", to: "/html/day4/topic4" },
+        { title: "Թեմա 1 — HTML Աղյուսակներ (Tables)", to: "/courses/html/day/4/topic/1" },
+        { title: "Թեմա 2 — HTML Ցուցակներ (Lists)", to: "/courses/html/day/4/topic/2" },
+        { title: "Թեմա 3 — HTML Lists + Tables միասին", to: "/courses/html/day/4/topic/3" },
+        { title: "Թեմա 4 — Block և Inline տարրեր", to: "/courses/html/day/4/topic/4" },
     ];
 
     useEffect(() => {

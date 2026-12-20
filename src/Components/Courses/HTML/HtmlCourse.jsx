@@ -5,35 +5,39 @@ const htmlLessons = [
     {
         title: "Ներածություն HTML-ին",
         desc: "Ծանոթացում HTML լեզվին, կառուցվածքին և ինչպես է աշխատում բրաուզերում։",
-        link: "/src/Components/LastCourses/HTML/HtmlDay1.jsx",
+        link: "/courses/html/day/1",
     },
     {
         title: "HTML ձևավորում (Styling)",
         desc: "Ի՞նչ է style ատրիբուտը, ինչպես ձևավորել տեքստ, գույն և ֆոն։",
-        link: "/src/Components/LastCourses/HTML/HtmlDay2.jsx",
+        link: "/courses/html/day/2",
 
     },
     {
         title: "HTML Մուլտիմեդիա",
         desc: "Նկարներ, վիդեո և աուդիո ավելացնել կայքում ճիշտ ձևով։",
-        link: "/src/Components/LastCourses/HTML/HtmlDay3.jsx",
+        link: "/courses/html/day/3",
 
     },
     {
         title: "Ցանկեր և Աղյուսակներ",
         desc: "Ordered/Unordered list-եր և տվյալների աղյուսակների կառուցում։",
+        link: "/courses/html/day/4",
     },
     {
         title: "HTML Ձևեր (Forms)",
         desc: "Input-ներ, textarea, button և տվյալների հավաքում օգտատերից։",
+        link: "/courses/html/day/5",
     },
     {
         title: "Սեմանտիկ էլեմենտներ",
         desc: "Header, section, article և SEO-ի համար ճիշտ կառուցվածք։",
+        link: "/courses/html/day/6",
     },
     {
         title: "HTML Նախագիծ՝ Անձնական բլոգ",
         desc: "Գործնական նախագիծ՝ ստեղծում ենք փոքր բլոգի էջ։",
+        link: "/courses/html/day/7",
     },
     {
         title: "Ամփոփում",
@@ -80,15 +84,22 @@ export default function HtmlCourse() {
 
                 {/* Grid */}
                 <div className="flex-1 min-h-0">
-                    <div className="h-full overflow-y-auto sm:overflow-hidden overflow-x-hidden pr-1">
+                    <div className="nice-scroll h-full overflow-y-auto overflow-x-hidden pr-1">
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
                             {htmlLessons.map((lesson, index) => (
                                 <button
                                     key={index}
                                     type="button"
-                                    onClick={() => navigate(lesson.link)}
-                                    className="text-left bg-zinc-900/70 border border-yellow-400/30 p-5 sm:p-6 rounded-2xl shadow-lg hover:shadow-yellow-400/30 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99]"
+                                    disabled={!lesson.link}
+                                    onClick={() => lesson.link && navigate(lesson.link)}
+                                    className="disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 text-left bg-zinc-900/70 border border-yellow-400/30 p-5 sm:p-6 rounded-2xl shadow-lg hover:shadow-yellow-400/30 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99]"
                                 >
+                                    <div className="flex items-center justify-between gap-2 mb-1 text-[11px] sm:text-xs font-bold">
+                                        <span className="text-zinc-400">{lesson.link ? `Օր ${String(index + 1).padStart(2, "0")}` : "Բոնուս"}</span>
+                                        {!lesson.link && (
+                                            <span className="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300">Շուտով</span>
+                                        )}
+                                    </div>
                                     <h3 className="text-base sm:text-lg md:text-xl font-semibold text-yellow-400 mb-2">
                                         {lesson.title}
                                     </h3>

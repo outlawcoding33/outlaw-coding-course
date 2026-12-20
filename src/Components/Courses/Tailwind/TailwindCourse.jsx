@@ -98,14 +98,18 @@ export default function TailwindCourse() {
 
                 <div className="flex-1 min-h-0">
                     <div
-                        className="nice-scroll h-full overflow-y-auto sm:overflow-hidden overflow-x-hidden pr-2"
+                        className="nice-scroll h-full overflow-y-auto overflow-x-hidden pr-2"
                         style={{ WebkitOverflowScrolling: "touch" }}
                     >
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-2">
                             {tailwindLessons.map((lesson, index) => (
                                 <motion.div
                                     key={lesson.id}
-                                    className="
+                                    role="button"
+                                    tabIndex={0}
+                                    onClick={() => navigate(`/courses/tailwind/day/${lesson.id + 27}`)}
+                                    onKeyDown={(e) => e.key === "Enter" && navigate(`/courses/tailwind/day/${lesson.id + 27}`)}
+                                    className="cursor-pointer 
                     bg-zinc-900/70 border border-yellow-400/30
                     p-4 rounded-2xl shadow-lg
                     hover:shadow-yellow-400/30 transition-all duration-300
@@ -118,6 +122,7 @@ export default function TailwindCourse() {
                                         delay: reduceMotion ? 0 : Math.min(index * 0.05, 0.22),
                                     }}
                                 >
+                                    <div className="text-[11px] sm:text-xs font-bold text-zinc-400 mb-1">Օր {String(lesson.id + 27).padStart(2, "0")}</div>
                                     <h3 className="text-base sm:text-lg md:text-xl font-bold text-yellow-400 mb-2">
                                         {lesson.title}
                                     </h3>

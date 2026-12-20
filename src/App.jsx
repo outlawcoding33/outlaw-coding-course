@@ -28,6 +28,11 @@ import Info3Html1 from "./Components/LastCourses/HTML/Day3/Info3Html1";
 import Info3Html2 from "./Components/LastCourses/HTML/Day3/Info3Html2";
 import Info3Html3 from "./Components/LastCourses/HTML/Day3/Info3Html3";
 import Info3Html4 from "./Components/LastCourses/HTML/Day3/Info3Html4";
+import HtmlDay4 from "./Components/LastCourses/HTML/HtmlDay4";
+
+import DayPage from "./Components/Lesson/DayPage";
+import TopicPage from "./Components/Lesson/TopicPage";
+import NotFoundLesson from "./Components/Lesson/NotFoundLesson";
 
 function App() {
   return (
@@ -46,7 +51,16 @@ function App() {
           <Route path="courses/javascript" element={<JsCourse />} />
           <Route path="courses/react" element={<ReactCourse />} />
 
-          {/* HTML - LastCourses */}
+          {/* Օրեր (մաքուր հղումներ) */}
+          <Route path="courses/html/day/1" element={<HtmlDay1 />} />
+          <Route path="courses/html/day/2" element={<HtmlDay2 />} />
+          <Route path="courses/html/day/3" element={<HtmlDay3 />} />
+          <Route path="courses/html/day/4" element={<HtmlDay4 />} />
+          {/* Մնացած օրերը և թեմաները՝ src/data/lessons.js-ից */}
+          <Route path="courses/:course/day/:day" element={<DayPage />} />
+          <Route path="courses/:course/day/:day/topic/:topic" element={<TopicPage />} />
+
+          {/* HTML - LastCourses (հին հղումներ, Օր 1–3 թեմաները) */}
           <Route path="/src/Components/LastCourses/HTML/HtmlDay1.jsx" element={<HtmlDay1 />} />
           <Route path="/src/Components/LastCourses/HTML/Day1/InfoHtml1.jsx" element={<InfoHTML1 />} />
           <Route path="/src/Components/LastCourses/HTML/Day1/InfoHtml2.jsx" element={<InfoHTML2 />} />
@@ -66,7 +80,7 @@ function App() {
           <Route path="/src/Components/LastCourses/HTML/Day3/Info3Html4.jsx" element={<Info3Html4 />} />
 
 
-
+          <Route path="*" element={<NotFoundLesson />} />
         </Route>
       </Routes>
     </Router>

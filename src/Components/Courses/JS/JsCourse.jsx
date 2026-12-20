@@ -91,14 +91,19 @@ export default function JsCourse() {
                             {lessons.map((lesson, index) => (
                                 <motion.div
                                     key={index}
+                                    role="button"
+                                    tabIndex={0}
+                                    onClick={() => navigate(`/courses/javascript/day/${index + 36}`)}
+                                    onKeyDown={(e) => e.key === "Enter" && navigate(`/courses/javascript/day/${index + 36}`)}
                                     initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{
                                         duration: 0.3,
                                         delay: reduceMotion ? 0 : Math.min(index * 0.015, 0.25),
                                     }}
-                                    className="bg-zinc-900/70 border border-yellow-400/30 p-4 rounded-2xl shadow-lg hover:shadow-yellow-400/30 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99]"
+                                    className="cursor-pointer bg-zinc-900/70 border border-yellow-400/30 p-4 rounded-2xl shadow-lg hover:shadow-yellow-400/30 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99]"
                                 >
+                                    <div className="text-[11px] font-bold text-zinc-400 mb-1">Օր {index + 36}</div>
                                     <h2 className="text-sm sm:text-base md:text-lg font-bold text-yellow-300 mb-2">
                                         {lesson.title}
                                     </h2>

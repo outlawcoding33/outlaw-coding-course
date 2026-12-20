@@ -64,7 +64,7 @@ export default function ReactCourse() {
                 </motion.h1>
 
                 <div className="flex-1 min-h-0">
-                    <div className="nice-scroll h-full overflow-y-auto sm:overflow-hidden overflow-x-hidden pr-2">
+                    <div className="nice-scroll h-full overflow-y-auto overflow-x-hidden pr-2">
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pb-2">
                             {items.map((lesson, index) => {
                                 const isExam = lesson.exam;
@@ -80,7 +80,7 @@ export default function ReactCourse() {
                                             delay: reduceMotion ? 0 : Math.min(index * 0.03, 0.22),
                                         }}
                                         className={`
-                      text-left rounded-2xl shadow-lg transition-all duration-300
+                      text-left cursor-pointer rounded-2xl shadow-lg transition-all duration-300
                       active:scale-[0.99] hover:shadow-yellow-400/30 hover:scale-[1.01]
                       border p-4
                       ${isExam
@@ -89,11 +89,12 @@ export default function ReactCourse() {
                                             }
                     `}
                                         onClick={() => {
-                                            if (isExam) {
-                                                alert("Քննությունը շուտով 🧠✅");
-                                            }
+                                            navigate(`/courses/react/day/${index + 76}`);
                                         }}
                                     >
+                                        <span className="inline-block mb-2 px-2 py-0.5 rounded-full bg-yellow-400 text-black text-[11px] font-extrabold">
+                                            Օր {index + 76}
+                                        </span>
                                         <h2 className="text-sm sm:text-base font-bold text-yellow-300 mb-2 leading-snug">
                                             {lesson.title}
                                         </h2>

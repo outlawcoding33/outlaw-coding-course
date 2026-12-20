@@ -59,16 +59,21 @@ export default function GitHubCourse() {
                 {/* Content area */}
                 <div className="flex-1 min-h-0">
                     {/* ✅ Mobile scroll, Desktop no scroll */}
-                    <div className="h-full overflow-y-auto sm:overflow-hidden overflow-x-hidden pr-1">
+                    <div className="nice-scroll h-full overflow-y-auto overflow-x-hidden pr-1">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
                             {gitLessons.map((lesson, index) => (
                                 <motion.div
                                     key={lesson.id}
-                                    className="bg-zinc-900/70 border border-yellow-400/30 rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-yellow-400/20 transition duration-300"
+                                    role="button"
+                                    tabIndex={0}
+                                    onClick={() => navigate(`/courses/github/day/${lesson.id + 25}`)}
+                                    onKeyDown={(e) => e.key === "Enter" && navigate(`/courses/github/day/${lesson.id + 25}`)}
+                                    className="cursor-pointer bg-zinc-900/70 border border-yellow-400/30 rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-yellow-400/20 transition duration-300"
                                     initial={{ opacity: 0, y: 24 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: index * 0.15, duration: 0.45 }}
                                 >
+                                    <div className="text-[11px] sm:text-xs font-bold text-zinc-400 mb-1">Օր {String(lesson.id + 25).padStart(2, "0")}</div>
                                     <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-yellow-400 mb-3">
                                         {lesson.title}
                                     </h3>

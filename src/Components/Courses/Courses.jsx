@@ -34,7 +34,7 @@ export default function Courses() {
         </h2>
 
         <div className="flex-1 min-h-0">
-          <div className="h-full overflow-y-auto sm:overflow-hidden overflow-x-hidden pr-1">
+          <div className="nice-scroll h-full overflow-y-auto overflow-x-hidden pr-1">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {courses.map((course) => (
                 <button
